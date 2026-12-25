@@ -23,7 +23,7 @@ intents = discord.Intents.default()
 intents.presences = True
 intents.message_content = True
 intents.members = True
-activity = discord.Activity(type = discord.ActivityType.listening, name = "Ghost")
+activity = discord.Activity(type = discord.ActivityType.listening, name = "Tickets to the SpongeBob Movie")
 bot = commands.Bot(command_prefix = "!", activity = activity, intents = intents)
 
 elevenlabs_client = ElevenLabs(
@@ -46,13 +46,16 @@ async def on_member_update(before: discord.Member, after: discord.Member):
 @bot.event
 async def on_voice_state_update(member: discord.Member, before: discord.VoiceState, after: discord.VoiceState):
     if not member.bot and before.channel is None and after.channel:
-        if member.id != 255284645602656257:
+        if member.id not in (255284645602656257, 216210002107564034):
             return
-        fiftyFifty = random.randint(0, 1)
-        if (fiftyFifty == 0):
-            file = os.path.join("media", "audio", "bomboclat.mp3")
-        else:
-            file = await queryHelper()
+        if member.id == 255284645602656257:
+            fiftyFifty = random.randint(0, 1)
+            if (fiftyFifty == 0):
+                file = os.path.join("media", "audio", "bomboclat.mp3")
+            else:
+                file = await queryHelper()
+        elif member.id == 216210002107564034:
+            file = os.path.join("media", "audio", "SANTERI_KAKKONEN_TRUE_FINAL.mp3")
         voice_client = await after.channel.connect()
         if voice_client.is_playing():
             voice_client.stop()
