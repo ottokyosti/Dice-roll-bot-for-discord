@@ -49,11 +49,7 @@ async def on_voice_state_update(member: discord.Member, before: discord.VoiceSta
         if member.id not in (255284645602656257, 216210002107564034):
             return
         if member.id == 255284645602656257:
-            fiftyFifty = random.randint(0, 1)
-            if (fiftyFifty == 0):
-                file = os.path.join("media", "audio", "bomboclat.mp3")
-            else:
-                file = await queryHelper()
+            file = await queryHelper()
         elif member.id == 216210002107564034:
             file = os.path.join("media", "audio", "SANTERI_KAKKONEN_TRUE_FINAL.mp3")
         voice_client = await after.channel.connect()
